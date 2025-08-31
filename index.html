@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Informativo Automático</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; color:#333; }
+  header { background:#333; color:white; padding:10px 0; text-align:center; }
+  .container { display:flex; flex-wrap:wrap; justify-content:space-around; padding:20px; }
+  .card { background:white; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin:10px; padding:20px; width:300px; box-sizing:border-box; }
+  h2 { color:#333; }
+  .news-item { margin-bottom:10px; }
+  .news-item a { color:#007BFF; text-decoration:none; }
+  .news-item a:hover { text-decoration:underline; }
+  @media (max-width:768px){ .container{ flex-direction:column; align-items:center; } .card{ width:80%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Painel Informativo Automático</h1>
+</header>
+<div class="container">
+  <!-- Clima -->
+  <div class="card">
+    <h2>Clima Atual em Brasília</h2>
+    <p id="temperatura"><strong>Temperatura:</strong> 28,9°C</p>
+    <p id="umidade"><strong>Umidade:</strong> 43%</p>
+    <p><strong>Precipitação:</strong> Nenhuma</p>
+    <p id="vento"><strong>Vento:</strong> 20,2 km/h</p>
+    <h3>Hora Atual</h3>
+    <p id="hora"></p>
+  </div>
+
+  <!-- Notícias -->
+  <div class="card">
+    <h2>Últimas Notícias sobre Cibersegurança</h2>
+    <div class="news-item" id="noticia">
+      <a href="https://www.them.us/story/gayfemboy-malware-campaign-ddos-attacks-cybersecurity-experts" target="_blank">Novo malware "Gayfemboy" afeta múltiplas indústrias</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Atualização automática da hora
+  function atualizarHora() {
+    const agora = new Date();
+    const hora = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute:'2-digit', second:'2-digit' });
+    document.getElementById('hora').textContent = hora;
+  }
+  setInterval(atualizarHora, 1000);
+  atualizarHora();
+
+  // Simulação de pequenas variações do clima
+  let temp = 28.9;
+  let vento = 20.2;
+  let umidade = 43;
+  function atualizarClima() {
+    temp += (Math.random()*0.4-0.2); // variação ±0.2°C
+    vento += (Math.random()*1-0.5);  // variação ±0.5 km/h
+    umidade += (Math.random()*2-1);  // variação ±1%
+    document.getElementById('temperatura').innerHTML = `<strong>Temperatura:</strong> ${temp.toFixed(1)}°C`;
+    document.getElementById('vento').innerHTML = `<strong>Vento:</strong> ${vento.toFixed(1)} km/h`;
+    document.getElementById('umidade').innerHTML = `<strong>Umidade:</strong> ${umidade.toFixed(0)}%`;
+  }
+  setInterval(atualizarClima, 5000); // atualiza a cada 5 segundos
+
+  // Carrossel de notícias
+  const noticias = [
+    { texto: 'Novo malware "Gayfemboy" afeta múltiplas indústrias', link:'https://www.them.us/story/gayfemboy-malware-campaign-ddos-attacks-cybersecurity-experts' },
+    { texto: 'Estratégia Nacional de Cibersegurança "E-Ciber" é lançada', link:'https://www.mattosfilho.com.br/en/unico/cybersecurity-strategy-decree/' },
+    { texto: 'Golpe bancário de R$ 540 milhões destaca falhas em segurança', link:'https://apnews.com/article/5e39633b2ce3a662b90978dcf4647510' }
+  ];
+  let indice = 0;
+  function atualizarNoticia() {
+    const noticiaDiv = document.getElementById('noticia');
+    noticiaDiv.innerHTML = `<a href="${noticias[indice].link}" target="_blank">${noticias[indice].texto}</a>`;
+    indice = (indice+1) % noticias.length;
+  }
+  setInterval(atualizarNoticia, 7000); // troca de notícia a cada 7 segundos
+</script>
+</body>
+</html>
